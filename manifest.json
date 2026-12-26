@@ -1,0 +1,9 @@
+{
+  "name": "France–US Retiree Tax Calculator 2026 (v1.2.0)",
+  "short_name": "FR Tax 2026",
+  "version": "1.2.0",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1e3a5f"
+}
