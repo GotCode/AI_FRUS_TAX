@@ -1,4 +1,4 @@
-const CACHE = "fr-tax-2026-v1.2.0";
+const CACHE = "fr-tax-2026-v1.25.0";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));

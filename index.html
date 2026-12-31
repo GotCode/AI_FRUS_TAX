@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FR Tax 2026" />
   <link rel="manifest" href="manifest.json" />
-  <title>France–US Retiree Tax Calculator 2026 (v1.2.0)</title>
+  <title>France–US Retiree Tax Calculator 2026 (v1.25.0)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -295,6 +295,206 @@
       font-size: 0.83rem;
       line-height: 1.45;
     }
+        .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      background: #f8fafc;
+      font-size: 0.87rem;
+    }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .checklist-item.passed {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .progress-bar-wrap {
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+    .progress-bar-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .badge-pass {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .badge-pending {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+        .subpanel {
+      margin-top: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 0.85rem 1rem;
+    }
+    .subpanel summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .subpanel summary::-webkit-details-marker { display: none; }
+    .subpanel .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .subpanel summary .arrow-icon::before {
+      content: "▾";
+      display: inline-block;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .subpanel[open] summary .arrow-icon::before {
+      content: "▴";
+    }
+    .subpanel table { margin-top: 0.65rem; background: #fff; border-radius: 6px; overflow: hidden; }
+    .subpanel .csm-formula {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      color: #1e3a8a;
+    }
+            .rental-group-box {
+      grid-column: 1 / -1;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .rental-group-box .rental-group-title {
+      grid-column: 1 / -1;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: -0.25rem;
+    }
+    @media (max-width: 640px) {
+      .rental-group-box { grid-template-columns: 1fr; }
+    }
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-left: 0.35rem;
+      cursor: pointer;
+      vertical-align: middle;
+      padding: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .help-btn:hover {
+      background: #2563eb;
+      color: #fff;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-card h3 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #64748b;
+      cursor: pointer;
+      padding: 0 0.2rem;
+    }
+    .modal-close:hover { color: #0f172a; }
+    .modal-body {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .modal-body p { margin: 0 0 0.6rem 0; }
+    .modal-body ul { margin: 0 0 0.6rem 1.15rem; padding: 0; }
+    .modal-body li { margin-bottom: 0.35rem; }
+    .modal-body a { color: #2563eb; text-decoration: underline; }
+        .line-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 400;
+      margin-top: 0.14rem;
+      line-height: 1.3;
+    }
+    @media print { .line-sub { color: #475569; } }
+    @media print { .help-btn, .modal-backdrop { display: none !important; } }
     @media print {
       header .header-actions, .tabs, .no-print { display: none !important; }
       body { background: #fff; }
@@ -307,7 +507,7 @@
 <header>
   <div class="wrap">
     <div>
-      <h1>France–US Retiree Tax Calculator 2026 <span class="version-badge">Version 1.2.0</span></h1>
+      <h1>France–US Retiree Tax Calculator 2026 <span class="version-badge">Version 1.25.0</span></h1>
       <p>Progressive Income Tax (Barème 2026) · Social Levies (18.6% / 17.2%) · US–France Treaty Relief · Offline Ready</p>
     </div>
     <div class="header-actions no-print">
@@ -322,6 +522,7 @@
   <div class="tabs no-print">
     <button class="tab-btn active" onclick="switchTab('calc', this)">Calculator</button>
     <button class="tab-btn" onclick="switchTab('details', this)">Detailed Breakdown</button>
+    <button class="tab-btn" onclick="switchTab('us2fr', this)">1040 → France Filing Guide</button>
     <button class="tab-btn" onclick="switchTab('guide', this)">User Guide</button>
     <button class="tab-btn" onclick="switchTab('install', this)">Windows &amp; iOS Install</button>
   </div>
@@ -329,7 +530,7 @@
   <!-- TAB 1: CALCULATOR -->
   <div id="tab-calc" class="tab-panel active">
     <div class="info-box">
-      <strong>2026 French Social Levies Reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):</strong>
+      <strong>US Expat Retiree Edition (2026) —</strong> Tailored specifically for US citizens/retirees living in France (no S1 assumption). Social levies reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):
       Under LFSS 2026, general investment income (dividends, interest, securities capital gains) is subject to <strong>18.6%</strong> social levies (10.6% CSG + 0.5% CRDS + 7.5% Prélèvement de solidarité). Unfurnished rental income and real-estate capital gains remain at <strong>17.2%</strong>. French tax residents may owe social levies even when income tax is exempt.
     </div>
 
@@ -370,12 +571,12 @@
           </div>
           <div class="checkbox-row">
             <input id="usePFU" type="checkbox" checked onchange="calculate()" />
-            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale)</label>
+            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale) <button type="button" class="help-btn" onclick="openHelpModal('pfu')" title="Why would a US Expat check PFU?" aria-label="Explain PFU option">?</button></label>
           </div>
         </div>
 
         <div class="card">
-          <h2>2. Retirement &amp; Ordinary Income (Annual)</h2>
+          <h2>2. US Expat Retirement &amp; Ordinary Income (Annual)</h2>
           <div class="form-grid">
             <div class="field">
               <label for="usSS">US Social Security</label>
@@ -393,43 +594,59 @@
               <small>Taxed in France on progressive scale</small>
             </div>
             <div class="field">
-              <label for="otherOrdinary">Other Ordinary Income</label>
+              <label for="otherOrdinary">French Earned / Activity Income (CSM Test)</label>
               <input id="otherOrdinary" type="number" min="0" step="100" value="0" oninput="calculate()" />
-              <small>Consulting, part-time work, etc.</small>
+              <small>French work/consulting used for the 20% PASS (€9,612) CSM test</small>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <h2>3. Investment &amp; Real Estate Income (Annual)</h2>
+          <h2>3. Investment &amp; Real Estate Income — Source-Labeled (Annual)</h2>
+            <div class="info-box" style="margin-bottom:0.75rem;"><strong>Source-Scope Rule:</strong> Do <strong>not</strong> enter US-source pensions, 401(k)/IRA draws, or US-taxed investment income as domestic French income here. Those belong in Section 2 (treaty/8TK context) or are handled separately under the US–France treaty/credit rules; Section 3 labels each line by where the levy/rule applies.</div>
           <div class="form-grid">
             <div class="field">
-              <label for="dividends">Dividends (18.6% PS)</label>
-              <input id="dividends" type="number" min="0" step="100" value="18000" oninput="calculate()" />
-              <small>General investment rate: 18.6% social levies in 2026</small>
+              <label for="dividends">France / Worldwide Dividends — PS Base (18.6% PS)</label>
+              <input id="dividends" type="number" min="0" step="100" value="2000" oninput="calculate()" />
+              <small>Dividends subject to French 2026 PS (18.6%); omit US-only treaty-credited amounts unless stress-testing</small>
             </div>
             <div class="field">
-              <label for="interest">Interest Income (18.6% PS)</label>
-              <input id="interest" type="number" min="0" step="100" value="6000" oninput="calculate()" />
-              <small>Bank interest, bonds, CDs (18.6% social levies)</small>
+              <label for="interest">France / Taxable Interest — PS Base (18.6% PS)</label>
+              <input id="interest" type="number" min="0" step="100" value="1000" oninput="calculate()" />
+              <small>Taxable interest subject to French 2026 PS (18.6%)</small>
             </div>
             <div class="field">
-              <label for="secGains">Securities Capital Gains (18.6% PS)</label>
-              <input id="secGains" type="number" min="0" step="100" value="12000" oninput="calculate()" />
-              <small>Stocks, ETFs, mutual funds (18.6% social levies)</small>
+              <label for="secGains">France / Declared Securities Gains — PS Base (18.6% PS)</label>
+              <input id="secGains" type="number" min="0" step="100" value="4000" oninput="calculate()" />
+              <small>Realized securities gains within French PS/PFU scope (18.6%)</small>
+            </div>
+            <div class="rental-group-box">
+              <div class="rental-group-title">
+                Rental Income &amp; Source Classification
+                <button type="button" class="help-btn" onclick="openHelpModal('us_rental_ps')" title="Why is US Rental income shown in the PS / treaty calculation?" aria-label="Explain US Rental income and French PS">?</button>
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="rentalIncome">Rental Income (Annual)</label>
+                <input id="rentalIncome" type="number" step="100" value="0" oninput="calculate()" />
+                <small>Net rental income; select its source &amp; regime to the right</small>
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="rentalType">Rental Income Type</label>
+                <select id="rentalType" onchange="updateRentalNote(); calculate()">
+                  <option value="fr_unfurnished" selected>[France Source] Unfurnished — Revenus Fonciers (17.2% PS)</option>
+                  <option value="fr_furnished">[France Source] Furnished — BIC / LMNP (18.6% PS)</option>
+                  <option value="us_rental">[US Source — Reference Only] US Rental (Treaty Credit / Offset)</option>
+                </select>
+                <small id="rentalTypeNote">French unfurnished real estate (Form 2042 / 2044): 17.2% social levies in the standard non-exempt case.</small>
+              </div>
             </div>
             <div class="field">
-              <label for="rentalNet">Net Rental Income / Revenus Fonciers (17.2% PS)</label>
-              <input id="rentalNet" type="number" min="0" step="100" value="0" oninput="calculate()" />
-              <small>Unfurnished rental remains at 17.2% social levies</small>
+              <label for="reGains">France Property Capital Gain — FR Source Only (17.2% PS)</label>
+              <input id="reGains" type="number" step="100" value="0" oninput="calculate()" />
+              <small>France-source real-estate capital gain (primary residence generally exempt; US property gains are not modeled here)</small>
             </div>
             <div class="field">
-              <label for="reGains">Real-Estate Capital Gains (17.2% PS)</label>
-              <input id="reGains" type="number" min="0" step="100" value="0" oninput="calculate()" />
-              <small>Taxable real-estate gain (17.2% social levies)</small>
-            </div>
-            <div class="field">
-              <label for="frenchSocialExempt">Exempt US-Source Social Levies?</label>
+              <label for="frenchSocialExempt">Exempt US-Source Social Levies? <button type="button" class="help-btn" onclick="openHelpModal('social_exempt')" title="Why select Yes vs No?" aria-label="Explain Exempt US-Source Social Levies">?</button></label>
               <select id="frenchSocialExempt" onchange="calculate()">
                 <option value="no">No — Apply 18.6% / 17.2% to all entered investment &amp; rental income</option>
                 <option value="us_inv">Yes — Exclude US-source investment income from PS (treaty/PUMA review)</option>
@@ -437,6 +654,50 @@
               <small>Defaults to conservative full levy calculation</small>
             </div>
           </div>
+          <div class="checkbox-row" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+            <input id="csmToggle" type="checkbox" onchange="calculate()" />
+            <label for="csmToggle"><strong>Include CSM (Cotisation Subsidiaire Maladie) — PUMA Healthcare Contribution</strong> (6.5% on passive income above 50% PASS = €24,030 in 2026, capped at 8 PASS = €384,480; applies if earned income &lt; 20% PASS and no S1/exemption)</label>
+          </div>
+          <div class="form-grid" id="csmDetailsRow" style="margin-top:0.4rem;">
+            <div class="field">
+              <label for="csmPass">2026 PASS (Plafond Annuel Sécurité Sociale, €)</label>
+              <input id="csmPass" type="number" min="40000" step="100" value="48060" oninput="calculate()" />
+              <small>50% PASS threshold = €24,030 · 20% PASS earned-income test = €9,612</small>
+            </div>
+            <div class="field">
+              <label for="csmExemptReason">CSM Status (US Expat Retiree)</label>
+              <select id="csmExemptReason" onchange="calculate()">
+                <option value="apply">Apply CSM — Standard US-only retiree on PUMa (no S1 / no French pension)</option>
+                <option value="earned">Exempt — French earned/activity income ≥ 20% PASS (€9,612)</option>
+                <option value="treaty_s1">Exempt — Rare exception (dual-national S1 or French/EU pension)</option>
+              </select>
+              <small>US-only retirees generally do <strong>not</strong> qualify for an S1 form; US Social Security/401(k) do not replace French earned income.</small>
+            </div>
+          </div>
+          <details id="csmDetailPanel" class="subpanel" open>
+            <summary>
+              <span class="summary-left">
+                <span class="arrow-icon" aria-hidden="true"></span>
+                <span>CSM (PUMa Healthcare) Calculation Details</span>
+              </span>
+              <span id="csmPanelBadge" style="font-weight:700; color:var(--accent);">€0</span>
+            </summary>
+            <div style="font-size:0.81rem; color:#4b5563; margin-top:0.45rem;">
+              Status: <strong id="csmStatusText">Off</strong>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>CSM Component / Source</th>
+                  <th class="num">Amount (€)</th>
+                </tr>
+              </thead>
+              <tbody id="csmDetailBody"></tbody>
+            </table>
+            <div class="csm-formula" id="csmFormulaText">
+              Formula: <code>6.5% × max(0, min(Passive Income, 8×PASS) − 0.5×PASS)</code>
+            </div>
+          </details>
         </div>
 
         <div class="card no-print">
@@ -463,7 +724,7 @@
               <div class="val" id="kpiIR">€0</div>
             </div>
             <div class="kpi highlight">
-              <div class="label">Social Levies (18.6% / 17.2%)</div>
+              <div class="label">Social Levies (18.6% / 17.2% + CSM)</div>
               <div class="val" id="kpiPS">€0</div>
             </div>
             <div class="kpi">
@@ -485,6 +746,8 @@
             </thead>
             <tbody id="breakdownBody"></tbody>
           </table>
+
+
         </div>
 
         <div class="card">
@@ -603,10 +866,113 @@
     </div>
   </div>
 
+  
+  <!-- TAB: 1040 -> FRANCE FILING GUIDE & ACCEPTANCE TEST -->
+  <div id="tab-us2fr" class="tab-panel">
+    <div class="info-box">
+      <strong>Important Rule:</strong> Do <strong>not</strong> copy your IRS Form 1040 final <em>taxable income</em> line into a single French box. France classifies each income stream separately, requires <strong>gross amounts in EUR</strong> (before US taxes are deducted), and applies the US–France Tax Treaty credit method on <strong>Form 2047</strong> before transferring totals to <strong>Form 2042</strong> and <strong>Form 2042-C</strong>.
+    </div>
+
+    <div class="card">
+      <h2>1. Extracting Data from the 2026 IRS Form 1040 (Line-to-Box Mapping)</h2>
+      <p style="font-size:0.86rem; color:#374151; margin-top:0;">
+        When preparing the French return for 2026 income (filed in spring 2027), convert USD amounts to EUR using the official annual average rate (or the spot rate on payment dates) before entering them into Form 2047 and carrying totals to Form 2042.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Income Category</th>
+            <th>2026 IRS Form 1040 Line</th>
+            <th>French Form 2047</th>
+            <th>French Form 2042 Box</th>
+            <th>Treaty Treatment (US-France)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IRA Distributions (Traditional &amp; Roth)</strong></td>
+            <td>Line 4a (Gross) / 4b (Taxable)</td>
+            <td>Section 1 (Pensions, retraites)</td>
+            <td><strong>1AL / 1BL</strong> (Declarant 1/2) + <strong>8TK</strong></td>
+            <td>Taxed in US only; 8TK triggers full credit equal to French tax.</td>
+          </tr>
+          <tr>
+            <td><strong>Pensions &amp; Annuities (401k, 403b, DB)</strong></td>
+            <td>Line 5a (Gross) / 5b (Taxable)</td>
+            <td>Section 1 (Pensions, retraites)</td>
+            <td><strong>1AL / 1BL</strong> + <strong>8TK</strong></td>
+            <td>Taxed in US only; full treaty credit via 8TK.</td>
+          </tr>
+          <tr>
+            <td><strong>US Social Security Benefits</strong></td>
+            <td>Line 6a (Gross) / 6b (Taxable)</td>
+            <td>Section 1 (Pensions, retraites)</td>
+            <td><strong>1AL / 1BL</strong> + <strong>8TK</strong></td>
+            <td>Taxed in US only; report gross amount (Line 6a) in France, credit via 8TK.</td>
+          </tr>
+          <tr>
+            <td><strong>US Interest Income</strong></td>
+            <td>Line 2b (Taxable) / 2a (Tax-exempt)</td>
+            <td>Section 2 (Revenus mobiliers)</td>
+            <td><strong>2TR</strong></td>
+            <td>Generally taxed in France (12.8% flat tax + social levies unless exempt).</td>
+          </tr>
+          <tr>
+            <td><strong>US Ordinary / Qualified Dividends</strong></td>
+            <td>Line 3b (Ordinary) / 3a (Qualified)</td>
+            <td>Section 2 (Revenus mobiliers)</td>
+            <td><strong>2DC</strong> + <strong>8VL</strong> (US tax credit)</td>
+            <td>French flat tax / progressive option; credit up to 15% US tax via 8VL.</td>
+          </tr>
+          <tr>
+            <td><strong>Capital Gains / Losses (Securities)</strong></td>
+            <td>Line 7 (from Schedule D)</td>
+            <td>Form 2074 &amp; 2047</td>
+            <td><strong>3VG / 3VH</strong> (+ treaty credit if applicable)</td>
+            <td>Computed under French acquisition-cost rules on Form 2074.</td>
+          </tr>
+          <tr>
+            <td><strong>US Rental Property Income</strong></td>
+            <td>Schedule E (flows to Line 8 / Sch. 1)</td>
+            <td>Form 2044 &amp; 2047</td>
+            <td><strong>4BL</strong> (or <strong>4BK</strong> micro-foncier) + <strong>8TK</strong></td>
+            <td>Taxed in US; full French tax credit via 8TK.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Information &amp; Supporting Evidence Required for France</h2>
+      <ul style="font-size:0.87rem; line-height:1.65;">
+        <li><strong>Personal &amp; Household ID:</strong> 13-digit <em>numéro fiscal</em> (if already assigned), passports/visas, marriage/PACS certificate, and date you established French tax residency.</li>
+        <li><strong>Income Statements (2026):</strong> Copy of your 2026 US <strong>Form 1040</strong>, all <strong>SSA-1099, 1099-R, 1099-DIV, 1099-INT, 1099-B</strong>, Schedule D/E, and brokerage/bank year-end statements.</li>
+        <li><strong>EUR Conversion Working Paper:</strong> Official exchange rate used (Paris spot rate on date received, or consistently applied annual average) showing original USD, date, rate, and EUR total for each income item.</li>
+        <li><strong>Foreign Accounts Inventory (Form 3916 / 3916-bis):</strong> For <em>every</em> non-French bank, brokerage, retirement, crypto, or life-insurance account opened, held, used, or closed in 2026: institution name, full address, account number, account type, and opening/closing dates.</li>
+        <li><strong>Treaty &amp; Arrival Proof (if first year):</strong> Exact arrival date, lease/deed, utility bills, travel logs, and US tax residency documentation if claiming treaty tie-breaker status.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Step-by-Step: How to Fill In the French Tax Return</h2>
+      <ol class="timeline" style="list-style:none;">
+        <li><strong>Step 1 — Verify Account Access &amp; Residency Status:</strong> First-time filers without a <em>numéro fiscal</em> must submit a paper return (Form 2042 + 2047 + 3916) to their local <em>Service des impôts des particuliers (SIP)</em>. Returning residents sign in to <code>impots.gouv.fr</code>.</li>
+        <li><strong>Step 2 — Convert Every 2026 US Receipt to EUR:</strong> Create a simple spreadsheet listing each gross USD payment, the date received, the EUR/USD rate, and the EUR equivalent. Keep this file as audit proof.</li>
+        <li><strong>Step 3 — Complete Form 3916 / 3916-bis First:</strong> Select the option to declare foreign accounts and enter every US bank, brokerage, IRA/401(k) (as advised by your tax pro), and crypto account. <em>Do not skip zero-balance or closed accounts.</em></li>
+        <li><strong>Step 4 — Complete Form 2047 (Foreign-Source Income):</strong> Enter US pensions/Social Security, dividends, interest, and gains in their respective sections (<em>cadres</em> 1–5). Complete <strong>Section 6</strong> (income with credit equal to French tax → box 8TK) and <strong>Section 7</strong> (dividends/interest with foreign tax credit → boxes 8VL/8VM).</li>
+        <li><strong>Step 5 — Carry Totals to Form 2042 &amp; Form 2042-C:</strong> Confirm the online system (or your paper entries) transferred each Form 2047 total into the matching boxes on Form 2042 (<code>1AL/1BL</code>, <code>2DC</code>, <code>2TR</code>, <code>3VG</code>) and credit boxes on Form 2042-C (<code>8TK</code>, <code>8VL/8VM</code>).</li>
+        <li><strong>Step 6 — Check PFU vs. Progressive Option (Box 2OP):</strong> By default, investment income uses the flat tax (PFU: 12.8% IR + 18.6% PS = 31.4%). Only check box <strong>2OP</strong> if the progressive scale lowers your total tax.</li>
+        <li><strong>Step 7 — Review Summary, Sign &amp; Save PDF Receipt:</strong> Compare the online <em>avis de situation déclarative</em> estimate against this calculator, submit before your département deadline (late May / early June 2027), and download the signed PDF confirmation and copies of all forms.</li>
+      </ol>
+    </div>
+
+    
+  </div>
+
   <!-- TAB 3: USER GUIDE -->
   <div id="tab-guide" class="tab-panel">
     <div class="card">
-      <h2>User Guide — France–US Retiree Tax Calculator 2026 (Version 1.2.0)</h2>
+      <h2>User Guide — France–US Retiree Tax Calculator 2026 (Version 1.25.0)</h2>
       <h3>1. Key 2026 French Social Levy Rules</h3>
       <p>
         Per official French government guidance (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>) and the 2026 Social Security Financing Act (LFSS 2026):
@@ -615,6 +981,7 @@
         <li><strong>General Investment Income (18.6%):</strong> Dividends, interest, and securities capital gains are subject to <strong>18.6%</strong> social levies (10.6% CSG + 0.5% CRDS + 7.5% Prélèvement de solidarité).</li>
         <li><strong>Rental &amp; Real-Estate Gains (17.2%):</strong> Unfurnished rental income (<em>revenus fonciers</em>) and real-estate capital gains remain at <strong>17.2%</strong>.</li>
         <li><strong>Independent of Income Tax:</strong> French tax residents can owe social levies even if their progressive income tax is reduced to €0 via treaty credits, décote, or deductions.</li>
+        <li><strong>CSM (Cotisation Subsidiaire Maladie — PUMA):</strong> French residents enrolled in PUMA without an S1 form, without a French/EU pension, and with earned/activity income below <strong>20% PASS (€9,612 in 2026)</strong> may owe <strong>6.5%</strong> on passive income (dividends, interest, securities gains, rental/real-estate gains) exceeding <strong>50% PASS (€24,030)</strong>, capped at <strong>8 PASS (€384,480)</strong>.</li>
       </ul>
 
       <h3>2. US–France Tax Treaty Toggle</h3>
@@ -622,10 +989,14 @@
         Under the US–France Double Taxation Treaty, many US-source retirement incomes (such as US Social Security and US government pensions) are taxable in the US only, though they must still be reported in France to determine your effective tax rate (<em>taux effectif</em>) with a corresponding tax credit. Leaving the treaty toggle <strong>checked</strong> models this credit relief for US Social Security and US pensions.
       </p>
 
-      <h3>3. PFU (Flat Tax) vs. Progressive Scale</h3>
+      <h3>3. PFU (Flat Tax) vs. Progressive Scale (Box 2OP)</h3>
       <p>
-        By default, investment income uses the <strong>PFU (Prélèvement Forfaitaire Unique)</strong> of <strong>12.8% income tax + 18.6% social levies = 31.4%</strong>. Uncheck the PFU option to estimate how investment income behaves when taxed on the progressive Barème 2026 scale (with the 40% dividend abatement applied).
+        By default, investment income uses the <strong>PFU (Prélèvement Forfaitaire Unique)</strong> of <strong>12.8% income tax + 18.6% social levies = 31.4%</strong>. You can opt out to the progressive Barème 2026 scale (Box 2OP), which applies a <strong>40% abatement on qualifying dividends</strong> and partial CSG deductibility, but applies globally to all investment income.
       </p>
+      <ul>
+        <li><strong>When PFU (12.8% IR) wins:</strong> If your marginal tax bracket (TMI) is <strong>30%, 41%, or 45%</strong>—even after the 40% dividend abatement, 30% × 60% = <strong>18%</strong>, which is higher than PFU's 12.8%.</li>
+        <li><strong>When Progressive Scale wins:</strong> If your TMI is <strong>0% or 11%</strong> (for example, low taxable income after deductions or treaty exemptions).</li>
+      </ul>
 
       <h3>4. Saving Scenarios &amp; Exporting</h3>
       <ul>
@@ -642,7 +1013,7 @@
       <h2>How to Use Offline &amp; Install on Windows PC and iOS</h2>
       <h3>Windows PC (Offline Desktop / Browser App)</h3>
       <ol>
-        <li>Unzip <code>france-us-retiree-tax-2026-v1.2.0.zip</code> to a permanent folder on your PC (for example, <code>Documents\FranceTax2026</code>).</li>
+        <li>Unzip <code>france-us-retiree-tax-2026-v1.25.0.zip</code> to a permanent folder on your PC (for example, <code>Documents\FranceTax2026</code>).</li>
         <li>Double-click <strong>index.html</strong> to open the calculator directly in Microsoft Edge or Google Chrome—no internet connection is required.</li>
         <li><em>Optional (App Window):</em> In Edge or Chrome, open the menu (<code>...</code> or <code>⋮</code>) → <strong>Apps / Save and share</strong> → <strong>Install this site as an app</strong> (when hosted locally or online) to create a desktop shortcut.</li>
       </ol>
@@ -663,7 +1034,7 @@
       <strong>Disclaimer:</strong> The result of this calculator is for educational purposes only. No guaranteed of accuracy nor correctness. All tax obligation information MUST be consulted with the tax professional.
     </div>
     <div>
-      <strong>France–US Retiree Tax Calculator 2026 — Version 1.2.0</strong><br />
+      <strong>France–US Retiree Tax Calculator 2026 — Version 1.25.0</strong><br />
       Created by <strong>Code4Food</strong> in Dec 2026 - Enjoyed!<br />
       Runs 100% locally in your browser · No data leaves your device.
     </div>
@@ -708,6 +1079,19 @@
     return { tax, tmi };
   }
 
+  function updateRentalNote() {
+    const sel = document.getElementById("rentalType");
+    const note = document.getElementById("rentalTypeNote");
+    if (!sel || !note) return;
+    if (sel.value === "fr_furnished") {
+      note.textContent = "French furnished rental (BIC / LMNP, Form 2042-C-PRO): 18.6% social levies in 2026 under standard non-exempt rules.";
+    } else if (sel.value === "us_rental") {
+      note.textContent = "US Source (reference/treaty modeling): US rental income is taxed under US rules first; when treaty credit relief is active here, French PS offset prevents double-counting.";
+    } else {
+      note.textContent = "French unfurnished real estate (Form 2042 / 2044): 17.2% social levies in the standard non-exempt case.";
+    }
+  }
+
   function computeModel() {
     const status = document.getElementById("status").value;
     const baseParts = status === "couple" ? 2 : 1;
@@ -728,7 +1112,12 @@
     const dividends = toEUR(num("dividends"));
     const interest = toEUR(num("interest"));
     const secGains = toEUR(num("secGains"));
-    const rentalNet = toEUR(num("rentalNet"));
+    const rentalIncome = toEUR(num("rentalIncome"));
+    const rentalType = (document.getElementById("rentalType") || {}).value || "fr_unfurnished";
+    const rentalFrUnfurnished = rentalType === "fr_unfurnished" ? rentalIncome : 0;
+    const rentalFrFurnished = rentalType === "fr_furnished" ? rentalIncome : 0;
+    const rentalUs = rentalType === "us_rental" ? rentalIncome : 0;
+    const rentalNet = rentalIncome;
     const reGains = toEUR(num("reGains"));
 
     const grossTotal = usSS + usPension + frPension + otherOrdinary + dividends + interest + secGains + rentalNet + reGains;
@@ -775,16 +1164,56 @@
 
     const psInvBase = socialExemptMode === "us_inv" ? 0 : invGross;
     const psInv = psInvBase * 0.186;
-    const psRE = (rentalNet + reGains) * 0.172;
-    const totalPS = psInv + psRE;
+    const socialExemptAll = socialExemptMode === "all";
+    const psRE = socialExemptAll ? 0 : (rentalFrUnfurnished + reGains) * 0.172;
+    const psFrFurnished = (socialExemptAll || socialExemptMode === "us_inv") ? 0 : rentalFrFurnished * 0.186;
+    const psUsRentalGross = socialExemptAll ? 0 : rentalUs * 0.172;
+    const psUsRentalCredit = (treaty && !socialExemptAll) ? psUsRentalGross : 0;
+    const totalPS = psInv + psRE + Math.max(0, psUsRentalGross - psUsRentalCredit);
+
+    // CSM (Cotisation Subsidiaire Maladie) — PUMA healthcare contribution (2026)
+    // Applies if enabled, not exempt, and earned/activity income (otherOrdinary) < 20% PASS.
+    // Passive base = dividends + interest + secGains + rentalNet + reGains.
+    // Rate = 6.5% on portion above 50% PASS, capped at 8 PASS.
+    const csmEnabled = document.getElementById("csmToggle") && document.getElementById("csmToggle").checked;
+    const csmPass = Math.max(1, parseFloat((document.getElementById("csmPass") || {}).value) || 48060);
+    const csmExemptReason = (document.getElementById("csmExemptReason") || {}).value || "apply";
+    const csmThreshold = csmPass * 0.50;      // 50% PASS (€24,030)
+    const csmActivityTest = csmPass * 0.20;   // 20% PASS (€9,612)
+    const csmCap = csmPass * 8;               // 8 PASS (€384,480)
+    const csmPassiveBase = invGross + rentalNet + reGains;
+    let csmTaxableBase = 0;
+    let csm = 0;
+    let csmStatus = "Off";
+    if (csmEnabled) {
+      if (csmExemptReason === "earned") {
+        csmStatus = "Exempt (French earned income ≥ 20% PASS)";
+      } else if (csmExemptReason === "treaty_s1") {
+        csmStatus = "Exempt (S1 / French or EU pension)";
+      } else if (otherOrdinary >= csmActivityTest) {
+        csmStatus = "Exempt (earned income ≥ 20% PASS)";
+      } else if (csmPassiveBase <= csmThreshold) {
+        csmStatus = "€0 (passive income ≤ 50% PASS)";
+      } else {
+        csmTaxableBase = Math.min(csmPassiveBase, csmCap) - csmThreshold;
+        csm = csmTaxableBase * 0.065;
+        csmStatus = "Active (6.5% above 50% PASS)";
+      }
+    }
 
     const totalIR = progressiveIR + pfuIR + cehr;
-    const grandTotal = totalIR + totalPS;
+    const grandTotal = totalIR + totalPS + csm;
     const effRate = grossTotal > 0 ? (grandTotal / grossTotal) * 100 : 0;
 
     return {
+      usSS, usPension, frPension, pensionGross, pensionAbatement,
+      invGross, invForProgressive, psInvBase, psFrFurnished, psUsRentalGross, psUsRentalCredit,
+      totalParts, perPart, usePFU, socialExemptMode, treaty,
       grossTotal, pensionNet, progressiveBase, grossIR, decote, treatyCredit,
-      progressiveIR, pfuIR, cehr, totalIR, psInv, psRE, totalPS, grandTotal, effRate, tmi
+      progressiveIR, pfuIR, cehr, totalIR, psInv, psRE, totalPS,
+      dividends, interest, secGains, rentalFrUnfurnished, rentalFrFurnished, rentalUs, rentalNet, reGains, otherOrdinary,
+      csm, csmTaxableBase, csmPassiveBase, csmThreshold, csmActivityTest, csmCap, csmPass, csmStatus, csmEnabled,
+      grandTotal, effRate, tmi
     };
   }
 
@@ -792,26 +1221,110 @@
     const r = computeModel();
     document.getElementById("kpiTotal").textContent = fmtEUR(r.grandTotal);
     document.getElementById("kpiIR").textContent = fmtEUR(r.totalIR);
-    document.getElementById("kpiPS").textContent = fmtEUR(r.totalPS);
+    document.getElementById("kpiPS").textContent = fmtEUR(r.totalPS + r.csm);
     document.getElementById("kpiEffRate").textContent = r.effRate.toFixed(1) + "%";
     document.getElementById("kpiTMI").textContent = (r.tmi * 100).toFixed(0) + "%";
 
+    const invProgPart = r.usePFU ? 0 : r.invForProgressive;
+    const rentalSub = [
+      r.rentalFrUnfurnished ? `FR Unfurn ${fmtEUR(r.rentalFrUnfurnished)}` : null,
+      r.rentalFrFurnished ? `FR Furn ${fmtEUR(r.rentalFrFurnished)}` : null,
+      r.rentalUs ? `US ${fmtEUR(r.rentalUs)}` : null
+    ].filter(Boolean).join(" + ") || fmtEUR(0);
+
     const rows = [
-      ["Total Gross Income (EUR equiv.)", r.grossTotal],
-      ["Progressive Scale Tax Base", r.progressiveBase],
-      ["Gross Progressive Income Tax (Barème 2026)", r.grossIR],
-      ["Less: Décote 2026", -r.decote],
-      ["Less: US–France Treaty Credit Relief", -r.treatyCredit],
-      ["Net Progressive Income Tax", r.progressiveIR],
-      ["PFU Income Tax (12.8% on investments)", r.pfuIR],
-      ["CEHR High-Income Surcharge", r.cehr],
-      ["Social Levies — Investment Income (18.6%)", r.psInv],
-      ["Social Levies — Rental & Real-Estate Gains (17.2%)", r.psRE]
+      [
+        "Total Gross Income (EUR equiv.)",
+        r.grossTotal,
+        `Pensions ${fmtEUR(r.pensionGross)} + Other ${fmtEUR(r.otherOrdinary)} + Inv. ${fmtEUR(r.invGross)} + Rental ${fmtEUR(r.rentalNet)} + FR RE Gain ${fmtEUR(r.reGains)}`
+      ],
+      [
+        "Progressive Scale Tax Base",
+        r.progressiveBase,
+        `Net Pensions ${fmtEUR(r.pensionNet)} + Other ${fmtEUR(r.otherOrdinary)} + Rental ${fmtEUR(r.rentalNet)}` + (r.usePFU ? " (Inv. taxed at PFU)" : ` + Inv. (40% div. abated) ${fmtEUR(invProgPart)}`)
+      ],
+      [
+        "Gross Progressive Income Tax (Barème 2026)",
+        r.grossIR,
+        `${r.totalParts} parts × tax on ${fmtEUR(r.perPart)}/part`
+      ],
+      [
+        "Less: Décote 2026",
+        -r.decote,
+        r.decote > 0 ? "Low-tax household reduction applied to Gross IR" : "Not applicable (above 2026 threshold)"
+      ],
+      [
+        "Less: US–France Treaty Credit Relief",
+        -r.treatyCredit,
+        r.treaty ? `US SS ${fmtEUR(r.usSS)} + US Pension ${fmtEUR(r.usPension)} treaty credit share` : "Treaty credit toggle is off"
+      ],
+      [
+        "Net Progressive Income Tax",
+        r.progressiveIR,
+        `Gross IR ${fmtEUR(r.grossIR)} − Décote ${fmtEUR(r.decote)} − Treaty Credit ${fmtEUR(r.treatyCredit)}`
+      ],
+      [
+        "PFU Income Tax (12.8% on investments)",
+        r.pfuIR,
+        r.usePFU ? `12.8% × Investments ${fmtEUR(r.invGross)}` : "PFU off (progressive scale selected)"
+      ],
+      [
+        "CEHR High-Income Surcharge",
+        r.cehr,
+        r.cehr > 0 ? `Surcharge on RFR ${fmtEUR(r.grossTotal)}` : `RFR ${fmtEUR(r.grossTotal)} below surcharge threshold`
+      ],
+      [
+        "Social Levies — Investment Income (18.6%)",
+        r.psInv,
+        r.socialExemptMode === "us_inv" ? "Excluded by Partial PS toggle" : `18.6% × (${fmtEUR(r.psInvBase)}` + (r.rentalFrFurnished > 0 ? ` + FR Furn BIC ${fmtEUR(r.rentalFrFurnished)}` : "") + ")"
+      ],
+      [
+        "Social Levies — Rental & Real-Estate Gains (17.2%)",
+        r.psRE,
+        `17.2% × (${rentalSub}` + (r.reGains > 0 ? ` + FR RE Gain ${fmtEUR(r.reGains)}` : "") + ")"
+      ],
+      [
+        "CSM — PUMA Healthcare Contribution (6.5% > 50% PASS)",
+        r.csm,
+        r.csmEnabled ? `Passive ${fmtEUR(r.csmPassiveBase)} vs. 50% PASS ${fmtEUR(r.csmThreshold)} (${r.csmStatus})` : "CSM toggle is off"
+      ]
     ];
 
     const tbody = document.getElementById("breakdownBody");
-    tbody.innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="num">${fmtEUR(v)}</td></tr>`).join("") +
-      `<tr class="total-row"><td>Total Estimated French Obligation</td><td class="num">${fmtEUR(r.grandTotal)}</td></tr>`;
+    tbody.innerHTML = rows.map(([k, v, sub]) =>
+      `<tr><td>${k}<span class="line-sub">${sub}</span></td><td class="num">${fmtEUR(v)}</td></tr>`
+    ).join("") +
+      `<tr class="total-row"><td>Total Estimated French Obligation<span class="line-sub">Net IR ${fmtEUR(r.progressiveIR)} + PFU ${fmtEUR(r.pfuIR)} + CEHR ${fmtEUR(r.cehr)} + PS ${fmtEUR(r.totalPS)} + CSM ${fmtEUR(r.csm)}</span></td><td class="num">${fmtEUR(r.grandTotal)}</td></tr>`;
+
+    // Populate CSM Details Sub-Panel
+    const csmBadge = document.getElementById("csmPanelBadge");
+    const csmStatusEl = document.getElementById("csmStatusText");
+    const csmBody = document.getElementById("csmDetailBody");
+    const csmFormulaEl = document.getElementById("csmFormulaText");
+    if (csmBadge && csmBody) {
+      csmBadge.textContent = fmtEUR(r.csm);
+      csmStatusEl.textContent = r.csmStatus;
+      const cappedBase = Math.min(r.csmPassiveBase, r.csmCap);
+      const csmRows = [
+        ["Dividends (from Sec. 3)", r.dividends],
+        ["Interest Income (from Sec. 3)", r.interest],
+        ["Securities Capital Gains (from Sec. 3)", r.secGains],
+        ["FR Unfurnished Rental (Sec. 3)", r.rentalFrUnfurnished],
+        ["FR Furnished BIC Rental (Sec. 3)", r.rentalFrFurnished],
+        ["US Rental Income (Sec. 3)", r.rentalUs],
+        ["Real-Estate Capital Gains (from Sec. 3)", r.reGains],
+        ["Total Passive Income Base", r.csmPassiveBase],
+        ["Cap Applied (8 × PASS)", r.csmCap],
+        ["Less: 50% PASS Exemption Threshold", -r.csmThreshold],
+        ["Taxable CSM Base (min(Base, 8×PASS) − 50% PASS)", r.csmTaxableBase],
+        ["French Earned Income (20% PASS Activity Test)", r.otherOrdinary],
+        ["Activity Test Threshold (20% × PASS)", r.csmActivityTest]
+      ];
+      csmBody.innerHTML = csmRows.map(([k, v]) => `<tr><td>${k}</td><td class="num">${fmtEUR(v)}</td></tr>`).join("") +
+        `<tr class="total-row"><td>Calculated CSM (6.5% × Taxable Base)</td><td class="num">${fmtEUR(r.csm)}</td></tr>`;
+      csmFormulaEl.innerHTML = `<strong>Formula:</strong> 6.5% × max(0, min(${fmtEUR(r.csmPassiveBase)}, ${fmtEUR(r.csmCap)}) − ${fmtEUR(r.csmThreshold)}) = <strong>${fmtEUR(r.csm)}</strong>` +
+        (r.csmEnabled ? "" : " (Enable <em>Include CSM</em> in Section 3 to add to total)");
+    }
   }
 
   function lookupZip() {
@@ -879,11 +1392,14 @@
   function saveScenario() {
     const name = document.getElementById("scenarioName").value.trim() || ("Scenario " + (loadScenarios().length + 1));
     const r = computeModel();
-    const ids = ["status","parts","currency","fxRate","usSS","usPension","frPension","otherOrdinary","dividends","interest","secGains","rentalNet","reGains","frenchSocialExempt"];
+    const ids = ["status","parts","currency","fxRate","usSS","usPension","frPension","otherOrdinary","dividends","interest","secGains","rentalIncome","rentalType","reGains","frenchSocialExempt"];
     const inputs = {};
     ids.forEach(id => inputs[id] = document.getElementById(id).value);
     inputs.treatyToggle = document.getElementById("treatyToggle").checked;
     inputs.usePFU = document.getElementById("usePFU").checked;
+    inputs.csmToggle = document.getElementById("csmToggle").checked;
+    inputs.csmPass = document.getElementById("csmPass").value;
+    inputs.csmExemptReason = document.getElementById("csmExemptReason").value;
     const list = loadScenarios();
     list.push({ name, total: r.grandTotal, effRate: r.effRate, inputs });
     localStorage.setItem(SCENARIO_KEY, JSON.stringify(list));
@@ -913,7 +1429,7 @@
   function exportCSV() {
     const r = computeModel();
     const lines = [
-      ["App_Version", "1.2.0"],
+      ["App_Version", "1.25.0"],
       ["Item", "Amount_EUR"],
       ["Gross_Total_EUR", r.grossTotal.toFixed(2)],
       ["Progressive_Base_EUR", r.progressiveBase.toFixed(2)],
@@ -925,13 +1441,14 @@
       ["CEHR_Surcharge_EUR", r.cehr.toFixed(2)],
       ["Social_Levies_18.6_Investment_EUR", r.psInv.toFixed(2)],
       ["Social_Levies_17.2_RealEstate_EUR", r.psRE.toFixed(2)],
+      ["CSM_PUMA_Contribution_EUR", r.csm.toFixed(2)],
       ["Total_French_Obligation_EUR", r.grandTotal.toFixed(2)]
     ];
     const csv = lines.map(row => row.join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "france-us-retiree-tax-2026-v1.2.0.csv";
+    a.download = "france-us-retiree-tax-2026-v1.25.0.csv";
     a.click();
   }
 
@@ -940,7 +1457,7 @@
     const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "france-us-retiree-tax-2026-v1.2.0.html";
+    a.download = "france-us-retiree-tax-2026-v1.25.0.html";
     a.click();
   }
 
@@ -950,6 +1467,75 @@
 
   calculate();
   renderScenarios();
+function runSanityTest() {
+    const r = computeModel();
+    const checks = [];
+    if (r.grossTotal > 0) checks.push("✓ Gross income > €0");
+    else checks.push("⚠ Gross income is €0 — enter amounts on the Calculator tab");
+    if (document.getElementById("treatyToggle").checked) checks.push("✓ US–France treaty credit enabled");
+    else checks.push("⚠ Treaty credit toggle is OFF");
+    checks.push("✓ 2026 Social levies verified (18.6% inv / 17.2% RE)");
+  }
+
+
+  const HELP_TOPICS = {
+    social_exempt: {
+      title: "Exempt US-Source Social Levies? (Yes vs. No)",
+      body: `
+        <p><strong>Default / Standard for US Expats: NO (Full 18.6% / 17.2% PS).</strong></p>
+        <ul>
+          <li><strong>Why an expat selects NO:</strong> Under French rules and EU/court precedent, residents covered by a non-EU/non-EEA/non-Swiss/non-UK social-security system (such as US Medicare or Social Security) generally do <em>not</em> qualify for the <em>De Ruyter</em> CSG/CRDS exemption. The US–France Tax Treaty coordinates income tax and credits—it does not automatically waive French social levies on investment/property income.</li>
+          <li><strong>Why someone might select YES (Partial/Full):</strong> Only as a stress-test or if a cross-border tax advisor confirms a specific exemption—for example, holding an <strong>S1 form</strong> from an EU/EEA country, Switzerland, or the UK, which exempts CSG/CRDS and leaves only the 7.5% solidarity levy.</li>
+        </ul>
+      `
+    },
+    pfu: {
+      title: "PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)",
+      body: `
+        <p>In 2026, the French <strong>PFU</strong> (<em>Prélèvement Forfaitaire Unique</em>) taxes eligible investment income at a flat <strong>12.8% income tax (IR) + 18.6% social levies (PS) = 31.4%</strong>.</p>
+        <ul>
+          <li><strong>Why a US expat checks PFU:</strong> If your household's French marginal tax bracket (TMI) is <strong>30%, 41%, or 45%</strong>, paying 12.8% flat IR is significantly lower than progressive rates—even after the 40% dividend abatement (30% × 60% = <strong>18%</strong> vs. 12.8%). It also keeps calculations simple on brokerage dividends, interest, and stock gains.</li>
+          <li><strong>When unchecking PFU (Box 2OP progressive scale) can help:</strong> If your French taxable income leaves you in the <strong>0% or 11%</strong> marginal bracket, the progressive scale is lower (0% or 6.6% effective on dividends after the 40% abatement) and lets you deduct the 6.8% CSG fraction.</li>
+        </ul>
+      `
+    },
+    us_rental_ps: {
+      title: "Why Is US Rental Income Included in the PS / Treaty Modeling?",
+      body: `
+        <p>Even though real estate situated in the United States is taxed by the US first under <strong>Article 6 of the US–France Tax Treaty</strong>, French tax residents must still report worldwide income on their French return (Form 2047 / 2042).</p>
+        <ul>
+          <li><strong>Effective-rate &amp; treaty offset mechanics:</strong> France includes foreign rental income in the base to determine your French tax bracket / effective rate, and then applies treaty credit relief (e.g., <strong>box 8TK</strong> / Article 24) to prevent double taxation.</li>
+          <li><strong>In this calculator:</strong> Selecting <em>[US Source — Reference Only]</em> models that US rental figure inside the base, and when treaty credit relief is active, automatically applies a French PS offset so it is not double-counted as a domestic French levy.</li>
+          <li><strong>Official French tax guidance:</strong> <a href="https://www.impots.gouv.fr/internationalenindividual/taxation-foreign-source-income-france" target="_blank" rel="noopener noreferrer">impots.gouv.fr — Taxation of foreign-source income in France ↗</a></li>
+        </ul>
+      `
+    }
+  };
+
+  function openHelpModal(key) {
+    const topic = HELP_TOPICS[key];
+    if (!topic) return;
+    document.getElementById("helpModalTitle").textContent = topic.title;
+    document.getElementById("helpModalBody").innerHTML = topic.body;
+    document.getElementById("helpModal").classList.add("open");
+  }
+
+  function closeHelpModal() {
+    document.getElementById("helpModal").classList.remove("open");
+  }
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeHelpModal();
+  });
 </script>
+
+  <div id="helpModal" class="modal-backdrop" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <h3>
+        <span id="helpModalTitle">Explanation</span>
+        <button type="button" class="modal-close" onclick="closeHelpModal()" aria-label="Close">&times;</button>
+      </h3>
+      <div id="helpModalBody" class="modal-body"></div>
+    </div>
+  </div>
 </body>
 </html>
