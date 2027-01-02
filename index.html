@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FR Tax 2026" />
   <link rel="manifest" href="manifest.json" />
-  <title>France–US Retiree Tax Calculator 2026 (v1.25.0)</title>
+  <title>France–US Retiree Tax Calculator 2026 (v1.26.0)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -495,11 +495,23 @@
     }
     @media print { .line-sub { color: #475569; } }
     @media print { .help-btn, .modal-backdrop { display: none !important; } }
+    .abbr-key { font-size: 0.72rem; color: var(--muted); margin: 0.6rem 0 0; }
+    @page { margin: 10mm; }
     @media print {
-      header .header-actions, .tabs, .no-print { display: none !important; }
-      body { background: #fff; }
-      .grid { grid-template-columns: 1fr; }
-      .card { box-shadow: none; break-inside: avoid; }
+      /* Print only the Estimated France Tax Summary card, whichever tab is open */
+      header, footer, .tabs, .no-print, .tab-panel:not(#tab-calc), #tab-calc > .info-box,
+      .grid > div:first-child, #summaryCard ~ .card { display: none !important; }
+      #tab-calc { display: block !important; }
+      body { background: #fff; font-size: 12px; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      .grid { display: block; }
+      .card { box-shadow: none; border: none; margin: 0; padding: 0; }
+      .kpi { padding: 0.4rem 0.6rem; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 0.15rem 0.35rem; }
+      .kpi .val, .kpi.total .val { font-size: 1.1rem; margin: 0; }
+      .summary-kpi { gap: 0.4rem; margin-bottom: 0.4rem; }
+      .note { padding: 0.4rem 0.6rem; margin-top: 0.4rem; }
     }
   </style>
 </head>
@@ -507,12 +519,12 @@
 <header>
   <div class="wrap">
     <div>
-      <h1>France–US Retiree Tax Calculator 2026 <span class="version-badge">Version 1.25.0</span></h1>
+      <h1>France–US Retiree Tax Calculator 2026 <span class="version-badge">Version 1.26.0</span></h1>
       <p>Progressive Income Tax (Barème 2026) · Social Levies (18.6% / 17.2%) · US–France Treaty Relief · Offline Ready</p>
     </div>
     <div class="header-actions no-print">
       <button class="btn btn-light" onclick="downloadSelf()">Download Offline (.html)</button>
-      <button class="btn btn-accent" onclick="exportCSV()">Export CSV</button>
+      <button class="btn btn-accent" onclick="exportExcel()">Export Excel</button>
       <button class="btn btn-outline" onclick="window.print()">Print Report</button>
     </div>
   </div>
@@ -530,8 +542,8 @@
   <!-- TAB 1: CALCULATOR -->
   <div id="tab-calc" class="tab-panel active">
     <div class="info-box">
-      <strong>US Expat Retiree Edition (2026) —</strong> Tailored specifically for US citizens/retirees living in France (no S1 assumption). Social levies reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):
-      Under LFSS 2026, general investment income (dividends, interest, securities capital gains) is subject to <strong>18.6%</strong> social levies (10.6% CSG + 0.5% CRDS + 7.5% Prélèvement de solidarité). Unfurnished rental income and real-estate capital gains remain at <strong>17.2%</strong>. French tax residents may owe social levies even when income tax is exempt.
+      <strong>US Expat Retiree Edition (2026) —</strong> Tailored specifically for US citizens/retirees living in France (no S1 form assumed — S1 is the EU/Swiss/UK certificate of health cover). Social levies reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):
+      Under the LFSS 2026 (<em>Loi de Financement de la Sécurité Sociale</em>, Social Security Financing Act), general investment income (dividends, interest, securities capital gains) is subject to <strong>18.6%</strong> social levies (PS, <em>prélèvements sociaux</em>): 10.6% CSG (<em>Contribution Sociale Généralisée</em>, general social contribution) + 0.5% CRDS (<em>Contribution au Remboursement de la Dette Sociale</em>, social debt repayment contribution) + 7.5% <em>Prélèvement de solidarité</em> (solidarity levy). Unfurnished rental income and real-estate capital gains remain at <strong>17.2%</strong>. French tax residents may owe social levies even when income tax is exempt.
     </div>
 
     <div class="grid">
@@ -571,7 +583,7 @@
           </div>
           <div class="checkbox-row">
             <input id="usePFU" type="checkbox" checked onchange="calculate()" />
-            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale) <button type="button" class="help-btn" onclick="openHelpModal('pfu')" title="Why would a US Expat check PFU?" aria-label="Explain PFU option">?</button></label>
+            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale) <button type="button" class="help-btn" onclick="openHelpModal('pfu')" title="Why would a US Expat check PFU?" aria-label="Explain PFU option">?</button><span class="line-sub">PFU = <em>Prélèvement Forfaitaire Unique</em> (single flat tax) · IR = <em>Impôt sur le Revenu</em> (income tax) · PS = social levies</span></label>
           </div>
         </div>
 
@@ -586,7 +598,7 @@
             <div class="field">
               <label for="usPension">US Private / Govt Pensions &amp; 401(k)/IRA</label>
               <input id="usPension" type="number" min="0" step="100" value="48000" oninput="calculate()" />
-              <small>Standard 10% pension abatement modeled (capped)</small>
+              <small>Standard 10% pension abatement modeled (capped). IRA = Individual Retirement Account</small>
             </div>
             <div class="field">
               <label for="frPension">French-Source Pensions</label>
@@ -596,7 +608,7 @@
             <div class="field">
               <label for="otherOrdinary">French Earned / Activity Income (CSM Test)</label>
               <input id="otherOrdinary" type="number" min="0" step="100" value="0" oninput="calculate()" />
-              <small>French work/consulting used for the 20% PASS (€9,612) CSM test</small>
+              <small>French work/consulting used for the 20% PASS (€9,612) CSM test. CSM = <em>Cotisation Subsidiaire Maladie</em> (health-cover contribution); PASS = <em>Plafond Annuel de la Sécurité Sociale</em> (annual social security ceiling)</small>
             </div>
           </div>
         </div>
@@ -637,6 +649,7 @@
                   <option value="fr_furnished">[France Source] Furnished — BIC / LMNP (18.6% PS)</option>
                   <option value="us_rental">[US Source — Reference Only] US Rental (Treaty Credit / Offset)</option>
                 </select>
+                <small>BIC = <em>Bénéfices Industriels et Commerciaux</em> (business profits); LMNP = <em>Loueur Meublé Non Professionnel</em> (non-professional furnished landlord)</small>
                 <small id="rentalTypeNote">French unfurnished real estate (Form 2042 / 2044): 17.2% social levies in the standard non-exempt case.</small>
               </div>
             </div>
@@ -656,7 +669,7 @@
           </div>
           <div class="checkbox-row" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border);">
             <input id="csmToggle" type="checkbox" onchange="calculate()" />
-            <label for="csmToggle"><strong>Include CSM (Cotisation Subsidiaire Maladie) — PUMA Healthcare Contribution</strong> (6.5% on passive income above 50% PASS = €24,030 in 2026, capped at 8 PASS = €384,480; applies if earned income &lt; 20% PASS and no S1/exemption)</label>
+            <label for="csmToggle"><strong>Include CSM (Cotisation Subsidiaire Maladie) — PUMA Healthcare Contribution</strong> (6.5% on passive income above 50% PASS = €24,030 in 2026, capped at 8 PASS = €384,480; applies if earned income &lt; 20% PASS and no S1/exemption)<span class="line-sub">PUMa = <em>Protection Universelle Maladie</em> (French universal health cover)</span></label>
           </div>
           <div class="form-grid" id="csmDetailsRow" style="margin-top:0.4rem;">
             <div class="field">
@@ -712,7 +725,7 @@
 
       <!-- RIGHT: RESULTS -->
       <div>
-        <div class="card">
+        <div class="card" id="summaryCard">
           <h2>2026 Estimated France Tax Summary (EUR)</h2>
           <div class="summary-kpi">
             <div class="kpi total">
@@ -746,6 +759,10 @@
             </thead>
             <tbody id="breakdownBody"></tbody>
           </table>
+
+          <p class="abbr-key">IR = income tax · PS = social levies · PFU = single flat tax · CEHR = <em>Contribution Exceptionnelle sur les Hauts Revenus</em> (high-income surcharge) · CSM = health-cover contribution · TMI = <em>Taux Marginal d'Imposition</em> (marginal tax rate) · RFR = <em>Revenu Fiscal de Référence</em> (reference taxable income) · FR = France · RE = real estate · PASS = annual social security ceiling</p>
+
+          <div class="note">For more detail, see the <a href="#" onclick="openTab('details'); return false;"><strong>Detailed Breakdown</strong></a> tab and the <a href="#" onclick="openTab('us2fr'); return false;"><strong>US 1040 → France Filing Guide</strong></a> tab.</div>
 
 
         </div>
@@ -786,7 +803,7 @@
       </p>
       <ul class="timeline">
         <li><strong>January – March 2027 (Year + 1):</strong> Gather 2026 tax forms (1099-R, 1099-DIV, 1099-INT, 1099-B, SSA-1099), bank/brokerage year-end statements, and convert every foreign receipt to Euros using the official rate on the day received (or accepted annual average).</li>
-        <li><strong>Mid-April 2027 (France):</strong> French online income tax return season typically opens on <a href="https://www.impots.gouv.fr" target="_blank" rel="noopener">impots.gouv.fr</a> (for 2026 calendar-year income). Exact dates are announced each spring by DGFiP.</li>
+        <li><strong>Mid-April 2027 (France):</strong> French online income tax return season typically opens on <a href="https://www.impots.gouv.fr" target="_blank" rel="noopener">impots.gouv.fr</a> (for 2026 calendar-year income). Exact dates are announced each spring by DGFiP (<em>Direction Générale des Finances Publiques</em>, the French tax authority).</li>
         <li><strong>April 15, 2027 (US):</strong> IRS Form 1040 payment deadline (and regular filing deadline). File Form 4868 if you need until October 15, 2027.</li>
         <li><strong>Mid-May 2027 (France Paper):</strong> Typical deadline for authorized paper French returns (required for first-time filers without a 13-digit <em>numéro fiscal</em>).</li>
         <li><strong>Late May 2027 (France Online — Zone 1):</strong> Departments <strong>01 to 19</strong> and non-residents (exact date confirmed annually in spring).</li>
@@ -857,7 +874,7 @@
 
       <h3>4. Official France Residence &amp; Tax Law Links</h3>
       <ul style="font-size:0.86rem; line-height:1.7;">
-        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F62" target="_blank" rel="noopener"><strong>French Tax Residence (Domicile Fiscal — CGI Article 4 B):</strong> service-public.gouv.fr/particuliers/vosdroits/F62</a></li>
+        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F62" target="_blank" rel="noopener"><strong>French Tax Residence (Domicile Fiscal — CGI (<em>Code Général des Impôts</em>, General Tax Code) Article 4 B):</strong> service-public.gouv.fr/particuliers/vosdroits/F62</a></li>
         <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener"><strong>2026 Social Levies (Prélèvements Sociaux — 18.6% / 17.2%):</strong> service-public.gouv.fr/particuliers/vosdroits/F2329</a></li>
         <li><a href="https://www.impots.gouv.fr/international-particulier/questions/je-suis-de-nationalite-americaine-ou-jhabite-aux-etats-unis" target="_blank" rel="noopener"><strong>impots.gouv.fr — US–France Tax Treaty &amp; Americans in France Guidance</strong></a></li>
         <li><a href="https://www.impots.gouv.fr" target="_blank" rel="noopener"><strong>impots.gouv.fr — Official French Tax Portal (Filing, Payments &amp; Secure Messaging)</strong></a></li>
@@ -972,7 +989,7 @@
   <!-- TAB 3: USER GUIDE -->
   <div id="tab-guide" class="tab-panel">
     <div class="card">
-      <h2>User Guide — France–US Retiree Tax Calculator 2026 (Version 1.25.0)</h2>
+      <h2>User Guide — France–US Retiree Tax Calculator 2026 (Version 1.26.0)</h2>
       <h3>1. Key 2026 French Social Levy Rules</h3>
       <p>
         Per official French government guidance (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>) and the 2026 Social Security Financing Act (LFSS 2026):
@@ -1001,8 +1018,8 @@
       <h3>4. Saving Scenarios &amp; Exporting</h3>
       <ul>
         <li>Use <strong>Save Scenario</strong> to store snapshots directly in your browser's local storage (100% private—nothing is uploaded to any server).</li>
-        <li>Use <strong>Export CSV</strong> to download a spreadsheet-ready breakdown of your current calculation.</li>
-        <li>Use <strong>Print Report</strong> to generate a clean PDF/paper summary via your browser's print dialog.</li>
+        <li>Use <strong>Export Excel</strong> to download an .xlsx file with four tabs: the three input sections and the calculation.</li>
+        <li>Use <strong>Print Report</strong> to print or save as PDF the 2026 Estimated France Tax Summary only.</li>
       </ul>
     </div>
   </div>
@@ -1013,7 +1030,7 @@
       <h2>How to Use Offline &amp; Install on Windows PC and iOS</h2>
       <h3>Windows PC (Offline Desktop / Browser App)</h3>
       <ol>
-        <li>Unzip <code>france-us-retiree-tax-2026-v1.25.0.zip</code> to a permanent folder on your PC (for example, <code>Documents\FranceTax2026</code>).</li>
+        <li>Unzip <code>france-us-retiree-tax-2026-v1.26.0.zip</code> to a permanent folder on your PC (for example, <code>Documents\FranceTax2026</code>).</li>
         <li>Double-click <strong>index.html</strong> to open the calculator directly in Microsoft Edge or Google Chrome—no internet connection is required.</li>
         <li><em>Optional (App Window):</em> In Edge or Chrome, open the menu (<code>...</code> or <code>⋮</code>) → <strong>Apps / Save and share</strong> → <strong>Install this site as an app</strong> (when hosted locally or online) to create a desktop shortcut.</li>
       </ol>
@@ -1034,7 +1051,7 @@
       <strong>Disclaimer:</strong> The result of this calculator is for educational purposes only. No guaranteed of accuracy nor correctness. All tax obligation information MUST be consulted with the tax professional.
     </div>
     <div>
-      <strong>France–US Retiree Tax Calculator 2026 — Version 1.25.0</strong><br />
+      <strong>France–US Retiree Tax Calculator 2026 — Version 1.26.0</strong><br />
       Created by <strong>Code4Food</strong> in Dec 2026 - Enjoyed!<br />
       Runs 100% locally in your browser · No data leaves your device.
     </div>
@@ -1049,6 +1066,11 @@
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + id).classList.add("active");
     btn.classList.add("active");
+  }
+
+  function openTab(id) {
+    switchTab(id, document.querySelector(`.tab-btn[onclick*="'${id}'"]`));
+    window.scrollTo(0, 0);
   }
 
   function fmtEUR(n) {
@@ -1217,14 +1239,11 @@
     };
   }
 
-  function calculate() {
-    const r = computeModel();
-    document.getElementById("kpiTotal").textContent = fmtEUR(r.grandTotal);
-    document.getElementById("kpiIR").textContent = fmtEUR(r.totalIR);
-    document.getElementById("kpiPS").textContent = fmtEUR(r.totalPS + r.csm);
-    document.getElementById("kpiEffRate").textContent = r.effRate.toFixed(1) + "%";
-    document.getElementById("kpiTMI").textContent = (r.tmi * 100).toFixed(0) + "%";
+  function totalSubText(r) {
+    return `Net IR ${fmtEUR(r.progressiveIR)} + PFU ${fmtEUR(r.pfuIR)} + CEHR ${fmtEUR(r.cehr)} + PS ${fmtEUR(r.totalPS)} + CSM ${fmtEUR(r.csm)}`;
+  }
 
+  function buildRows(r) {
     const invProgPart = r.usePFU ? 0 : r.invForProgressive;
     const rentalSub = [
       r.rentalFrUnfurnished ? `FR Unfurn ${fmtEUR(r.rentalFrUnfurnished)}` : null,
@@ -1289,12 +1308,24 @@
         r.csmEnabled ? `Passive ${fmtEUR(r.csmPassiveBase)} vs. 50% PASS ${fmtEUR(r.csmThreshold)} (${r.csmStatus})` : "CSM toggle is off"
       ]
     ];
+    return rows;
+  }
+
+  function calculate() {
+    const r = computeModel();
+    document.getElementById("kpiTotal").textContent = fmtEUR(r.grandTotal);
+    document.getElementById("kpiIR").textContent = fmtEUR(r.totalIR);
+    document.getElementById("kpiPS").textContent = fmtEUR(r.totalPS + r.csm);
+    document.getElementById("kpiEffRate").textContent = r.effRate.toFixed(1) + "%";
+    document.getElementById("kpiTMI").textContent = (r.tmi * 100).toFixed(0) + "%";
+
+    const rows = buildRows(r);
 
     const tbody = document.getElementById("breakdownBody");
     tbody.innerHTML = rows.map(([k, v, sub]) =>
       `<tr><td>${k}<span class="line-sub">${sub}</span></td><td class="num">${fmtEUR(v)}</td></tr>`
     ).join("") +
-      `<tr class="total-row"><td>Total Estimated French Obligation<span class="line-sub">Net IR ${fmtEUR(r.progressiveIR)} + PFU ${fmtEUR(r.pfuIR)} + CEHR ${fmtEUR(r.cehr)} + PS ${fmtEUR(r.totalPS)} + CSM ${fmtEUR(r.csm)}</span></td><td class="num">${fmtEUR(r.grandTotal)}</td></tr>`;
+      `<tr class="total-row"><td>Total Estimated French Obligation<span class="line-sub">${totalSubText(r)}</span></td><td class="num">${fmtEUR(r.grandTotal)}</td></tr>`;
 
     // Populate CSM Details Sub-Panel
     const csmBadge = document.getElementById("csmPanelBadge");
@@ -1426,29 +1457,108 @@
     renderScenarios();
   }
 
-  function exportCSV() {
+  function xmlEsc(v) {
+    return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function crc32(bytes) {
+    let c = ~0;
+    for (const b of bytes) {
+      c ^= b;
+      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1));
+    }
+    return ~c >>> 0;
+  }
+
+  // Uncompressed ZIP, enough for an .xlsx file and works offline without a library
+  function zipStore(files) {
+    const enc = new TextEncoder(), parts = [], central = [];
+    const u16 = n => [n & 255, (n >>> 8) & 255];
+    const u32 = n => [...u16(n & 0xFFFF), ...u16(n >>> 16)];
+    let offset = 0;
+    for (const [name, text] of files) {
+      const n = enc.encode(name), d = enc.encode(text);
+      const meta = [...u16(0x0800), ...u16(0), ...u16(0), ...u16(33), ...u32(crc32(d)), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)];
+      const local = new Uint8Array([...u32(0x04034b50), ...u16(20), ...meta]);
+      central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...meta, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), n);
+      parts.push(local, n, d);
+      offset += local.length + n.length + d.length;
+    }
+    const size = central.reduce((t, p) => t + p.length, 0);
+    const end = new Uint8Array([...u32(0x06054b50), ...u32(0), ...u16(files.length), ...u16(files.length), ...u32(size), ...u32(offset), ...u16(0)]);
+    return new Blob([...parts, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+
+  function sheetXML(rows) {
+    const body = rows.map((row, i) => `<row r="${i + 1}">` + row.map((v, j) => {
+      const ref = String.fromCharCode(65 + j) + (i + 1);
+      if (typeof v === "number") return `<c r="${ref}" s="2"><v>${Math.round(v * 100) / 100}</v></c>`;
+      return `<c r="${ref}" t="inlineStr" s="${i === 0 ? 1 : 0}"><is><t>${xmlEsc(v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    return `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="58" customWidth="1"/><col min="2" max="3" width="22" customWidth="1"/><col min="4" max="4" width="90" customWidth="1"/></cols><sheetData>${body}</sheetData><pageSetup orientation="landscape"/></worksheet>`;
+  }
+
+  function buildSheets() {
     const r = computeModel();
-    const lines = [
-      ["App_Version", "1.25.0"],
-      ["Item", "Amount_EUR"],
-      ["Gross_Total_EUR", r.grossTotal.toFixed(2)],
-      ["Progressive_Base_EUR", r.progressiveBase.toFixed(2)],
-      ["Gross_Progressive_IR_EUR", r.grossIR.toFixed(2)],
-      ["Decote_2026_EUR", (-r.decote).toFixed(2)],
-      ["Treaty_Credit_EUR", (-r.treatyCredit).toFixed(2)],
-      ["Net_Progressive_IR_EUR", r.progressiveIR.toFixed(2)],
-      ["PFU_Income_Tax_12.8_EUR", r.pfuIR.toFixed(2)],
-      ["CEHR_Surcharge_EUR", r.cehr.toFixed(2)],
-      ["Social_Levies_18.6_Investment_EUR", r.psInv.toFixed(2)],
-      ["Social_Levies_17.2_RealEstate_EUR", r.psRE.toFixed(2)],
-      ["CSM_PUMA_Contribution_EUR", r.csm.toFixed(2)],
-      ["Total_French_Obligation_EUR", r.grandTotal.toFixed(2)]
+    const el = id => document.getElementById(id);
+    const usd = el("currency").value === "USD";
+    const rate = Math.max(0.1, parseFloat(el("fxRate").value) || 1.08);
+    const head = ["Input", "Entered Value", "Amount (EUR)"];
+    const money = (label, id) => [label, num(id), usd ? num(id) / rate : num(id)];
+    const choice = (label, id) => [label, el(id).options[el(id).selectedIndex].text];
+    const yesNo = (label, id) => [label, el(id).checked ? "Yes" : "No"];
+    return [
+      ["1. Household & Currency", [head,
+        choice("Filing Status", "status"),
+        ["Additional Parts", num("parts")],
+        choice("Input Currency", "currency"),
+        ["EUR/USD Exchange Rate", rate],
+        yesNo("US–France Tax Treaty credit relief applied", "treatyToggle"),
+        yesNo("PFU flat tax applied (31.4%)", "usePFU")]],
+      ["2. Retirement & Income", [head,
+        money("US Social Security", "usSS"),
+        money("US Private / Govt Pensions & 401(k)/IRA", "usPension"),
+        money("French-Source Pensions", "frPension"),
+        money("French Earned / Activity Income (CSM Test)", "otherOrdinary")]],
+      ["3. Investment & Real Estate", [head,
+        money("Dividends", "dividends"),
+        money("Taxable Interest", "interest"),
+        money("Securities Gains", "secGains"),
+        money("Rental Income (Annual)", "rentalIncome"),
+        choice("Rental Income Type", "rentalType"),
+        money("France Property Capital Gain", "reGains"),
+        choice("Exempt US-Source Social Levies?", "frenchSocialExempt"),
+        yesNo("Include CSM (PUMa health-cover contribution)", "csmToggle"),
+        ["PASS (annual social security ceiling, EUR)", num("csmPass")],
+        choice("CSM Status", "csmExemptReason")]],
+      ["4. Calculation", [["Line Item", "Amount (EUR)", "", "How it is calculated"],
+        ...buildRows(r).map(([k, v, sub]) => [k, v + 0, "", sub]),
+        ["Total Estimated French Obligation", r.grandTotal, "", totalSubText(r)],
+        ["Net Income Tax (IR + PFU + CEHR)", r.totalIR],
+        ["Social Levies (PS + CSM)", r.totalPS + r.csm],
+        ["Effective Total Rate", r.effRate.toFixed(1) + "%"],
+        ["Marginal Tax Bracket (TMI)", (r.tmi * 100).toFixed(0) + "%"],
+        ["App Version", "1.26.0"],
+        ["Educational estimate only — consult a tax professional."]]]
     ];
-    const csv = lines.map(row => row.join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  }
+
+  function exportExcel() {
+    const sheets = buildSheets();
+    const X = '<?xml version="1.0" encoding="UTF-8"?>';
+    const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    const CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    const files = [
+      ["[Content_Types].xml", X + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${CT}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", X + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", X + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${REL}"><sheets>${sheets.map(([name], i) => `<sheet name="${xmlEsc(name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+      ["xl/_rels/workbook.xml.rels", X + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${REL}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", X + `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" applyFont="1"/><xf xfId="0" numFmtId="4" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sheets.map(([, rows], i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXML(rows)])
+    ];
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "france-us-retiree-tax-2026-v1.25.0.csv";
+    a.href = URL.createObjectURL(zipStore(files));
+    a.download = "france-us-retiree-tax-2026-v1.26.0.xlsx";
     a.click();
   }
 
@@ -1457,7 +1567,7 @@
     const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "france-us-retiree-tax-2026-v1.25.0.html";
+    a.download = "france-us-retiree-tax-2026-v1.26.0.html";
     a.click();
   }
 

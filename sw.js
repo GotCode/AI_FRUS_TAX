@@ -1,5 +1,5 @@
 const PREFIX = "fr-tax-";
-const CACHE = PREFIX + "2026-v1.25.0-r2"; // change this on every release
+const CACHE = PREFIX + "2026-v1.26.0"; // change this on every release
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 self.addEventListener("install", e => {
   // "reload" skips the browser's HTTP cache, so old files are not stored again
