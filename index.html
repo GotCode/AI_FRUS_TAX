@@ -542,8 +542,8 @@
   <!-- TAB 1: CALCULATOR -->
   <div id="tab-calc" class="tab-panel active">
     <div class="info-box">
-      <strong>US Expat Retiree Edition (2026) —</strong> Tailored specifically for US citizens/retirees living in France (no S1 form assumed — S1 is the EU/Swiss/UK certificate of health cover). Social levies reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):
-      Under the LFSS 2026 (<em>Loi de Financement de la Sécurité Sociale</em>, Social Security Financing Act), general investment income (dividends, interest, securities capital gains) is subject to <strong>18.6%</strong> social levies (PS, <em>prélèvements sociaux</em>): 10.6% CSG (<em>Contribution Sociale Généralisée</em>, general social contribution) + 0.5% CRDS (<em>Contribution au Remboursement de la Dette Sociale</em>, social debt repayment contribution) + 7.5% <em>Prélèvement de solidarité</em> (solidarity levy). Unfurnished rental income and real-estate capital gains remain at <strong>17.2%</strong>. French tax residents may owe social levies even when income tax is exempt.
+      <strong>US Expat Retiree Edition (2026) —</strong> Tailored specifically for US citizens/retirees living in France (no S1 form assumed — <strong>S1</strong> is the EU/Swiss/UK certificate of health cover). Social levies reference (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener">service-public.gouv.fr/particuliers/vosdroits/F2329</a>):
+      Under the <strong>LFSS</strong> 2026 (<em>Loi de Financement de la Sécurité Sociale</em>, Social Security Financing Act), general investment income (dividends, interest, securities capital gains) is subject to <strong>18.6%</strong> social levies (<strong>PS</strong>, <em>prélèvements sociaux</em>): 10.6% <strong>CSG</strong> (<em>Contribution Sociale Généralisée</em>, general social contribution) + 0.5% <strong>CRDS</strong> (<em>Contribution au Remboursement de la Dette Sociale</em>, social debt repayment contribution) + 7.5% <em>Prélèvement de solidarité</em> (solidarity levy). Unfurnished rental income and real-estate capital gains remain at <strong>17.2%</strong>. French tax residents may owe social levies even when income tax is exempt.
     </div>
 
     <div class="grid">
@@ -583,7 +583,7 @@
           </div>
           <div class="checkbox-row">
             <input id="usePFU" type="checkbox" checked onchange="calculate()" />
-            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale) <button type="button" class="help-btn" onclick="openHelpModal('pfu')" title="Why would a US Expat check PFU?" aria-label="Explain PFU option">?</button><span class="line-sub">PFU = <em>Prélèvement Forfaitaire Unique</em> (single flat tax) · IR = <em>Impôt sur le Revenu</em> (income tax) · PS = social levies</span></label>
+            <label for="usePFU"><strong>Apply PFU Flat Tax (12.8% IR + 18.6% PS = 31.4%)</strong> on investment income (uncheck to model progressive scale) <button type="button" class="help-btn" onclick="openHelpModal('pfu')" title="Why would a US Expat check PFU?" aria-label="Explain PFU option">?</button><span class="line-sub"><strong>PFU</strong> = <em>Prélèvement Forfaitaire Unique</em> (single flat tax) · <strong>IR</strong> = <em>Impôt sur le Revenu</em> (income tax) · <strong>PS</strong> = social levies</span></label>
           </div>
         </div>
 
@@ -598,7 +598,7 @@
             <div class="field">
               <label for="usPension">US Private / Govt Pensions &amp; 401(k)/IRA</label>
               <input id="usPension" type="number" min="0" step="100" value="48000" oninput="calculate()" />
-              <small>Standard 10% pension abatement modeled (capped). IRA = Individual Retirement Account</small>
+              <small>Standard 10% pension abatement modeled (capped). <strong>IRA</strong> = Individual Retirement Account</small>
             </div>
             <div class="field">
               <label for="frPension">French-Source Pensions</label>
@@ -608,7 +608,7 @@
             <div class="field">
               <label for="otherOrdinary">French Earned / Activity Income (CSM Test)</label>
               <input id="otherOrdinary" type="number" min="0" step="100" value="0" oninput="calculate()" />
-              <small>French work/consulting used for the 20% PASS (€9,612) CSM test. CSM = <em>Cotisation Subsidiaire Maladie</em> (health-cover contribution); PASS = <em>Plafond Annuel de la Sécurité Sociale</em> (annual social security ceiling)</small>
+              <small>French work/consulting used for the 20% PASS (€9,612) CSM test. <strong>CSM</strong> = <em>Cotisation Subsidiaire Maladie</em> (health-cover contribution); <strong>PASS</strong> = <em>Plafond Annuel de la Sécurité Sociale</em> (annual social security ceiling)</small>
             </div>
           </div>
         </div>
@@ -649,7 +649,7 @@
                   <option value="fr_furnished">[France Source] Furnished — BIC / LMNP (18.6% PS)</option>
                   <option value="us_rental">[US Source — Reference Only] US Rental (Treaty Credit / Offset)</option>
                 </select>
-                <small>BIC = <em>Bénéfices Industriels et Commerciaux</em> (business profits); LMNP = <em>Loueur Meublé Non Professionnel</em> (non-professional furnished landlord)</small>
+                <small><strong>BIC</strong> = <em>Bénéfices Industriels et Commerciaux</em> (business profits); <strong>LMNP</strong> = <em>Loueur Meublé Non Professionnel</em> (non-professional furnished landlord)</small>
                 <small id="rentalTypeNote">French unfurnished real estate (Form 2042 / 2044): 17.2% social levies in the standard non-exempt case.</small>
               </div>
             </div>
@@ -669,7 +669,7 @@
           </div>
           <div class="checkbox-row" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border);">
             <input id="csmToggle" type="checkbox" onchange="calculate()" />
-            <label for="csmToggle"><strong>Include CSM (Cotisation Subsidiaire Maladie) — PUMA Healthcare Contribution</strong> (6.5% on passive income above 50% PASS = €24,030 in 2026, capped at 8 PASS = €384,480; applies if earned income &lt; 20% PASS and no S1/exemption)<span class="line-sub">PUMa = <em>Protection Universelle Maladie</em> (French universal health cover)</span></label>
+            <label for="csmToggle"><strong>Include CSM (Cotisation Subsidiaire Maladie) — PUMA Healthcare Contribution</strong> (6.5% on passive income above 50% PASS = €24,030 in 2026, capped at 8 PASS = €384,480; applies if earned income &lt; 20% PASS and no S1/exemption)<span class="line-sub"><strong>PUMa</strong> = <em>Protection Universelle Maladie</em> (French universal health cover)</span></label>
           </div>
           <div class="form-grid" id="csmDetailsRow" style="margin-top:0.4rem;">
             <div class="field">
@@ -760,7 +760,7 @@
             <tbody id="breakdownBody"></tbody>
           </table>
 
-          <p class="abbr-key">IR = income tax · PS = social levies · PFU = single flat tax · CEHR = <em>Contribution Exceptionnelle sur les Hauts Revenus</em> (high-income surcharge) · CSM = health-cover contribution · TMI = <em>Taux Marginal d'Imposition</em> (marginal tax rate) · RFR = <em>Revenu Fiscal de Référence</em> (reference taxable income) · FR = France · RE = real estate · PASS = annual social security ceiling</p>
+          <p class="abbr-key"><strong>IR</strong> = income tax · <strong>PS</strong> = social levies · <strong>PFU</strong> = single flat tax · <strong>CEHR</strong> = <em>Contribution Exceptionnelle sur les Hauts Revenus</em> (high-income surcharge) · <strong>CSM</strong> = health-cover contribution · <strong>TMI</strong> = <em>Taux Marginal d'Imposition</em> (marginal tax rate) · <strong>RFR</strong> = <em>Revenu Fiscal de Référence</em> (reference taxable income) · <strong>FR</strong> = France · <strong>RE</strong> = real estate · <strong>PASS</strong> = annual social security ceiling</p>
 
           <div class="note">For more detail, see the <a href="#" onclick="openTab('details'); return false;"><strong>Detailed Breakdown</strong></a> tab and the <a href="#" onclick="openTab('us2fr'); return false;"><strong>US 1040 → France Filing Guide</strong></a> tab.</div>
 
@@ -803,7 +803,7 @@
       </p>
       <ul class="timeline">
         <li><strong>January – March 2027 (Year + 1):</strong> Gather 2026 tax forms (1099-R, 1099-DIV, 1099-INT, 1099-B, SSA-1099), bank/brokerage year-end statements, and convert every foreign receipt to Euros using the official rate on the day received (or accepted annual average).</li>
-        <li><strong>Mid-April 2027 (France):</strong> French online income tax return season typically opens on <a href="https://www.impots.gouv.fr" target="_blank" rel="noopener">impots.gouv.fr</a> (for 2026 calendar-year income). Exact dates are announced each spring by DGFiP (<em>Direction Générale des Finances Publiques</em>, the French tax authority).</li>
+        <li><strong>Mid-April 2027 (France):</strong> French online income tax return season typically opens on <a href="https://www.impots.gouv.fr" target="_blank" rel="noopener">impots.gouv.fr</a> (for 2026 calendar-year income). Exact dates are announced each spring by <strong>DGFiP</strong> (<em>Direction Générale des Finances Publiques</em>, the French tax authority).</li>
         <li><strong>April 15, 2027 (US):</strong> IRS Form 1040 payment deadline (and regular filing deadline). File Form 4868 if you need until October 15, 2027.</li>
         <li><strong>Mid-May 2027 (France Paper):</strong> Typical deadline for authorized paper French returns (required for first-time filers without a 13-digit <em>numéro fiscal</em>).</li>
         <li><strong>Late May 2027 (France Online — Zone 1):</strong> Departments <strong>01 to 19</strong> and non-residents (exact date confirmed annually in spring).</li>
@@ -874,7 +874,7 @@
 
       <h3>4. Official France Residence &amp; Tax Law Links</h3>
       <ul style="font-size:0.86rem; line-height:1.7;">
-        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F62" target="_blank" rel="noopener"><strong>French Tax Residence (Domicile Fiscal — CGI (<em>Code Général des Impôts</em>, General Tax Code) Article 4 B):</strong> service-public.gouv.fr/particuliers/vosdroits/F62</a></li>
+        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F62" target="_blank" rel="noopener"><strong>French Tax Residence (Domicile Fiscal — <strong>CGI</strong> (<em>Code Général des Impôts</em>, General Tax Code) Article 4 B):</strong> service-public.gouv.fr/particuliers/vosdroits/F62</a></li>
         <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" target="_blank" rel="noopener"><strong>2026 Social Levies (Prélèvements Sociaux — 18.6% / 17.2%):</strong> service-public.gouv.fr/particuliers/vosdroits/F2329</a></li>
         <li><a href="https://www.impots.gouv.fr/international-particulier/questions/je-suis-de-nationalite-americaine-ou-jhabite-aux-etats-unis" target="_blank" rel="noopener"><strong>impots.gouv.fr — US–France Tax Treaty &amp; Americans in France Guidance</strong></a></li>
         <li><a href="https://www.impots.gouv.fr" target="_blank" rel="noopener"><strong>impots.gouv.fr — Official French Tax Portal (Filing, Payments &amp; Secure Messaging)</strong></a></li>
